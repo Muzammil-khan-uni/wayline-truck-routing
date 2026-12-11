@@ -2,6 +2,10 @@
 
 A React + Django trip planner for the Spotter assessment. Compare three route candidates, inspect forecast conditions at the truck’s ETA, and explore weather across the corridor over 48 hours. The Denver–Cheyenne demo uses illustrative routes and synthetic weather with a real shaded-relief basemap. After installing dependencies, it works offline.
 
+## Deployment options
+
+For a Railway deployment with live providers, use the [Railway setup and verification guide](docs/RAILWAY.md). The same source can still be deployed with the Render Blueprint below.
+
 ## Deploy on Render for assessment
 
 Use the [Render guide](docs/DEPLOYMENT.md) with the root [Blueprint](render.yaml). It creates a single Free web service with live providers and password access. The deployment form asks for a TomTom key and a separate reviewer password. The app uses the username `wayline`. Keep both secrets out of Git. A public health probe at `/healthz/` checks availability without calling providers.
