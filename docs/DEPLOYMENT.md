@@ -12,7 +12,7 @@ This package targets a single password-protected assessment service. The plan ca
 
 ### 1. Prepare the repository
 
-Use the supplied Windows helper in the download, or push the inner project directory to an empty private GitHub repository. At the top level of the main branch you should see `render.yaml`, `deploy/build.sh`, `backend/` and `frontend/`. Keep your local `.env` and virtual environment on your computer. The two example files have empty credentials. The deployment builds the frontend from source.
+Use the supplied Windows helper in the download, or push the inner project directory to an empty GitHub repository. Grant the reviewer access if you keep the repository private. At the top level of the main branch you should see `render.yaml`, `deploy/build.sh`, `backend/` and `frontend/`. Keep your local `.env` and virtual environment on your computer. The two example files have empty credentials. The deployment builds the frontend from source.
 
 ### 2. Create the service
 

@@ -8,7 +8,19 @@ Use the [Render guide](docs/DEPLOYMENT.md) with the root [Blueprint](render.yaml
 
 The default local mode is still the Denver–Cheyenne demo. A source checkout requires a frontend build before the one-process launcher can start.
 
-## Quick start for reviewers
+## Quick start from GitHub
+
+For a source checkout, open a terminal in the repository root. Build the React frontend first, then start the local demo. These commands use Python 3.11 on Windows. On macOS or Linux use `python3.12 start.py` for the last command.
+
+```powershell
+npm.cmd --prefix frontend ci --include=dev
+npm.cmd --prefix frontend run build
+py -3.11 start.py
+```
+
+Use `npm` in place of `npm.cmd` on macOS and Linux. The app opens at [127.0.0.1:8080](http://127.0.0.1:8080/). No provider key is needed for the demo. To use live providers, see the setup below.
+
+## Run the prebuilt release ZIP
 
 Extract the ZIP and open PowerShell in the `wayline` folder that contains `start.py`. With Python 3.11 installed, run one command.
 
@@ -16,7 +28,7 @@ Extract the ZIP and open PowerShell in the `wayline` folder that contains `start
 py -3.11 start.py
 ```
 
-The launcher creates or reuses the project’s `.venv`, installs pinned Python packages and opens [Wayline](http://127.0.0.1:8080/) in your browser. The ZIP contains the compiled React app. The first install needs internet access. The demo works offline after that. The first result should recommend **Foothills route** and show **Eastern plains route** as blocked.
+The launcher creates or reuses the project’s `.venv`, installs pinned Python packages and opens [Wayline](http://127.0.0.1:8080/) in your browser. The prepared release ZIP contains the compiled React app. GitHub’s source ZIP requires the build steps above. The first install needs internet access. The demo works offline after that. The first result should recommend **Foothills route** and show **Eastern plains route** as blocked.
 
 Press Ctrl+C to stop. Use `--port 8081` if port 8080 is busy, or `--no-browser` to open the page yourself. Python 3.12 also works. On macOS or Linux use `python3.12 start.py`. A Git checkout omits the compiled bundle, so run `npm ci` and `npm run build` in `frontend` first.
 

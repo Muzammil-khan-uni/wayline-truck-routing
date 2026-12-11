@@ -65,4 +65,4 @@ Example field error:
 
 DRF may return field messages as arrays. The response for a missing server key has error.code set to credentials and a user-readable message. Raw upstream URLs and payloads are excluded from errors.
 
-The service accepts JSON, uses no authentication or persistent trip records, and defaults to localhost and 127.0.0.1. Allowed hosts come from DJANGO_ALLOWED_HOSTS. The supplied runtime uses a shared origin through Vite or the deployment reverse proxy. No CORS wildcard is configured. See the README for regional geometry bounds, cache lifetime, forecast sample budgets and request limits.
+The service accepts JSON and keeps no persistent trip records. The local default allows localhost and 127.0.0.1 without a password. The live Render release adds the assigned hostname and checks reviewer credentials. Additional exact hosts can be set through DJANGO_ALLOWED_HOSTS. The supplied runtime uses a shared origin through Vite or the deployment reverse proxy. No CORS wildcard is configured. See the README for regional geometry bounds, cache lifetime, forecast sample budgets and request limits.
