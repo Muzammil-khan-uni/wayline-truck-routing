@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: wayline-planner
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: >-
+      python -m pip install -r backend/requirements.txt &&
+      npm --prefix frontend ci --include=dev --no-audit --no-fund &&
+      npm --prefix frontend run build &&
+      python backend/manage.py check --settings=config.release &&
+      python backend/manage.py test planner.tests --pythonpath backend
+    startCommand: python backend/serve.py
+    healthCheckPath: /api/config/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
+      - key: NODE_VERSION
+        value: "24.22.3"
+      - key: WAYLINE_BIND
+        value: "0.0.0.0"
+      - key: WAYLINE_MODE
+        value: demo
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
