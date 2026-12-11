@@ -1,5 +1,7 @@
 # API contract
 
+The hosted Render build requires HTTP Basic authentication on the UI and API. Anonymous requests receive HTTP 401. The public GET or HEAD `/healthz/` returns HTTP 200 when the service is running. It does not contact external providers.
+
 The Vite application sends same-origin JSON requests to Django under /api. Distances use miles in the API, duration uses seconds, load uses pounds and GeoJSON positions use [longitude, latitude]. All instants carry a UTC offset. The selected display zone is an IANA identifier.
 
 - GET /api/config/ returns mode, initial places and the available demo scenarios.

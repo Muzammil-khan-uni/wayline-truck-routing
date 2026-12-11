@@ -2,6 +2,12 @@
 
 The Windows test on December 10, 2026 exercised live TomTom routing, Open-Meteo geocoding and weather, and a local React browser session. Evidence comes from the supplied PowerShell output and screenshots. The automated regression suite ran separately on Linux against the included deterministic fixtures.
 
+## Render assessment build
+
+The live Blueprint specifies one Free service. The published Render JSON schema accepted the configuration. A local rehearsal used Python 3.12.16, Node 24.22.3, Render-style environment variables and temporary test credentials. The actual build and start commands ran locally. Login worked at 1360 px and 390 px. No new TomTom calls were made in this rehearsal.
+
+The build runs 22 backend tests and five hosting checks. The latter cover the health endpoint, authentication, allowed hosts, transport headers, cross-site API requests and private file isolation. All passed. The eight browser tests passed separately. The deployment audit leaves two host-specific warnings, documented in the deployment guide. The original PDF records the prior Windows run. The Render URL and live calls from the host still require confirmation after deployment.
+
 ## Release checks
 
 - A fresh extraction launched the compiled client and Django from one local address under Python 3.12.16. The test folder contained spaces and had no Node dependencies. A second launch worked with the pip package index disabled. Chromium at 1360 and 390 pixels loaded all demo assets and API responses locally. Moving the slider to +48 h made zero additional requests.

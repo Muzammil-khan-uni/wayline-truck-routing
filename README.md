@@ -2,6 +2,12 @@
 
 A React + Django trip planner for the Spotter assessment. Compare three route candidates, inspect forecast conditions at the truck’s ETA, and explore weather across the corridor over 48 hours. The Denver–Cheyenne demo uses illustrative routes and synthetic weather with a real shaded-relief basemap. After installing dependencies, it works offline.
 
+## Deploy on Render for assessment
+
+Use the [Render guide](docs/DEPLOYMENT.md) with the root [Blueprint](render.yaml). It creates a single Free web service with live providers and password access. The deployment form asks for a TomTom key and a separate reviewer password. The app uses the username `wayline`. Keep both secrets out of Git. A public health probe at `/healthz/` checks availability without calling providers.
+
+The default local mode is still the Denver–Cheyenne demo. A source checkout requires a frontend build before the one-process launcher can start.
+
 ## Quick start for reviewers
 
 Extract the ZIP and open PowerShell in the `wayline` folder that contains `start.py`. With Python 3.11 installed, run one command.
@@ -43,7 +49,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [the local planner](http://localhost:5173). Vite forwards `/api` to Django. Stop each process with Ctrl+C. Keep your existing `.env` when repeating setup. A verified production build is also included in `frontend/dist`.
+Open [the local planner](http://localhost:5173). Vite forwards `/api` to Django. Stop each process with Ctrl+C. Keep your existing `.env` when repeating setup. The packaged ZIP also contains the verified production build in `frontend/dist`.
 
 On Linux or macOS, create the environment with `python3.12 -m venv .venv`, install using `.venv/bin/python -m pip install -r backend/requirements.txt`, and start Django with `.venv/bin/python backend/manage.py runserver 127.0.0.1:8000`. The npm commands are identical.
 
